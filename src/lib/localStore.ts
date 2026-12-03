@@ -147,8 +147,16 @@ function setCurrentAccount(account: LocalAccount) {
   emitAuthChange()
 }
 
-export async function registerLocalAccount(fullName: string, email: string, password: string): Promise<void> {
+function normalizeGmailAddress(email: string): string {
   const normalizedEmail = email.trim().toLowerCase()
+  if (!/^[^\s@]+@gmail\.com$/.test(normalizedEmail)) {
+    throw new Error('Email address must end with @gmail.com.')
+  }
+  return normalizedEmail
+}
+
+export async function registerLocalAccount(fullName: string, email: string, password: string): Promise<void> {
+  const normalizedEmail = normalizeGmailAddress(email)
   const normalizedName = fullName.trim()
   if (!normalizedName) throw new Error('Enter your full name.')
   if (password.length < 8) throw new Error('Use a password with at least 8 characters.')
@@ -173,7 +181,7 @@ export async function registerLocalAccount(fullName: string, email: string, pass
 }
 
 export async function loginLocalAccount(email: string, password: string): Promise<void> {
-  const normalizedEmail = email.trim().toLowerCase()
+  const normalizedEmail = normalizeGmailAddress(email)
   const account = readAccounts().find((savedAccount) => savedAccount.email === normalizedEmail)
   if (!account) throw new Error('No local account was found for this email. Sign up on this browser first.')
 

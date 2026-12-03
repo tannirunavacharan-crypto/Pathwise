@@ -86,10 +86,12 @@ export default function AuthPage({ initialError = '' }: { initialError?: string 
               <input
                 type="email"
                 autoComplete="email"
+                aria-describedby="auth-email-help"
                 value={email}
                 onChange={(event) => setEmail(event.target.value)}
                 required
               />
+              <small id="auth-email-help">Use an email address ending in @gmail.com.</small>
             </label>
             <div className="auth-field">
               <label htmlFor="auth-password">Password</label>
