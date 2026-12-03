@@ -1858,13 +1858,14 @@ footer {
 
 .auth-message {
   margin: 0;
-  padding: 11px 12px;
-  border-radius: 9px;
   font-size: 12px;
   line-height: 1.5;
 }
 
-.auth-error,
+.auth-error {
+  color: #903e36;
+}
+
 .profile-page-error {
   border: 1px solid #efd6d2;
   color: #903e36;
