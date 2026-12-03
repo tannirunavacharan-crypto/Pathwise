@@ -15,10 +15,12 @@ export default function AuthPage({ initialError = '' }: { initialError?: string 
   const [passwordVisible, setPasswordVisible] = useState(false)
   const [isSubmitting, setIsSubmitting] = useState(false)
   const [errorMessage, setErrorMessage] = useState(initialError)
+  const [emailErrorMessage, setEmailErrorMessage] = useState('')
 
   const changeMode = (nextMode: AuthMode) => {
     setMode(nextMode)
     setErrorMessage('')
+    setEmailErrorMessage('')
     setPassword('')
     setPasswordVisible(false)
   }
@@ -26,6 +28,7 @@ export default function AuthPage({ initialError = '' }: { initialError?: string 
   const handleSubmit = async (event: FormEvent<HTMLFormElement>) => {
     event.preventDefault()
     setErrorMessage('')
+    setEmailErrorMessage('')
 
     setIsSubmitting(true)
     try {
@@ -38,7 +41,12 @@ export default function AuthPage({ initialError = '' }: { initialError?: string 
       setPasswordVisible(false)
       navigate('/', { replace: true })
     } catch (error) {
-      setErrorMessage(error instanceof Error ? error.message : 'The local account action could not be completed.')
+      const message = error instanceof Error ? error.message : 'The local account action could not be completed.'
+      if (message === 'Email address must end with @gmail.com.') {
+        setEmailErrorMessage(message)
+      } else {
+        setErrorMessage(message)
+      }
     } finally {
       setIsSubmitting(false)
     }
@@ -68,7 +76,7 @@ export default function AuthPage({ initialError = '' }: { initialError?: string 
             <button type="button" className={mode === 'signup' ? 'active' : ''} aria-pressed={mode === 'signup'} onClick={() => changeMode('signup')}>Sign up</button>
           </div>
 
-          <form className="auth-form" onSubmit={handleSubmit}>
+          <form className="auth-form" onSubmit={handleSubmit} noValidate>
             {mode === 'signup' && (
               <label className="auth-field">
                 Full name
@@ -81,18 +89,24 @@ export default function AuthPage({ initialError = '' }: { initialError?: string 
                 />
               </label>
             )}
-            <label className="auth-field">
-              Email address
+            <div className="auth-field">
+              <label htmlFor="auth-email">Email address</label>
               <input
+                id="auth-email"
                 type="email"
                 autoComplete="email"
                 aria-describedby="auth-email-help"
+                aria-invalid={Boolean(emailErrorMessage)}
                 value={email}
-                onChange={(event) => setEmail(event.target.value)}
+                onChange={(event) => {
+                  setEmail(event.target.value)
+                  setEmailErrorMessage('')
+                }}
                 required
               />
               <small id="auth-email-help">Use an email address ending in @gmail.com.</small>
-            </label>
+              {emailErrorMessage && <p className="auth-message auth-error" role="alert">{emailErrorMessage}</p>}
+            </div>
             <div className="auth-field">
               <label htmlFor="auth-password">Password</label>
               <span className="auth-password-control">

@@ -182,6 +182,7 @@ export async function registerLocalAccount(fullName: string, email: string, pass
 
 export async function loginLocalAccount(email: string, password: string): Promise<void> {
   const normalizedEmail = normalizeGmailAddress(email)
+  if (!password) throw new Error('Enter your password.')
   const account = readAccounts().find((savedAccount) => savedAccount.email === normalizedEmail)
   if (!account) throw new Error('No local account was found for this email. Sign up on this browser first.')
 
