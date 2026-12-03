@@ -7,7 +7,7 @@ Pathwise requires a local account before showing career guidance. Account creden
 
 ## Features
 
-- Local sign-in and sign-up pages (Gmail addresses required)
+- Local sign-in and sign-up pages (Gmail addresses required; passwords need at least 8 characters, an uppercase letter, a number, and a symbol)
 - Profile page with editable contact details, saved education details, resume access, and logout
 - Browser-local educational document storage (PDF/JPG/PNG, up to 10 MB per file)
 - Student profile form for Class 10, intermediate, and higher studies

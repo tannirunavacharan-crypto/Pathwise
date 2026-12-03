@@ -130,7 +130,11 @@ export default function AuthPage({ initialError = '' }: { initialError?: string 
                   {passwordVisible ? <EyeOff size={18} /> : <Eye size={18} />}
                 </button>
               </span>
-              {mode === 'signup' && <small id="auth-password-help">Use at least 8 characters.</small>}
+              {mode === 'signup' && (
+                <small id="auth-password-help">
+                  Use at least 8 characters, including an uppercase letter, a number, and a symbol.
+                </small>
+              )}
             </div>
             {errorMessage && <p className="auth-message auth-error" role="alert">{errorMessage}</p>}
             <button className="primary-button auth-submit" type="submit" disabled={isSubmitting}>

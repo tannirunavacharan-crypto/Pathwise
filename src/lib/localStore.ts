@@ -159,7 +159,14 @@ export async function registerLocalAccount(fullName: string, email: string, pass
   const normalizedEmail = normalizeGmailAddress(email)
   const normalizedName = fullName.trim()
   if (!normalizedName) throw new Error('Enter your full name.')
-  if (password.length < 8) throw new Error('Use a password with at least 8 characters.')
+  if (
+    password.length < 8 ||
+    !/[A-Z]/.test(password) ||
+    !/\d/.test(password) ||
+    !/[^A-Za-z0-9\s]/.test(password)
+  ) {
+    throw new Error('Password must be at least 8 characters and include an uppercase letter, a number, and a symbol.')
+  }
 
   const accounts = readAccounts()
   if (accounts.some((account) => account.email === normalizedEmail)) {
